@@ -291,3 +291,118 @@ button.action:hover{background:#e8f1fd}
   .btn-pill{padding:.6rem 1.2rem}
   .video-placeholder .play-lg{width:64px;height:64px}
 }
+
+/* ---------- Round 3: Get Involved menu ---------- */
+.nav .has-sub{position:relative}
+.nav .has-sub>a::after{content:none}
+.nav .sub-menu{position:absolute;top:calc(100% + 2px);right:0;min-width:270px;background:#00143a;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:.4rem;box-shadow:0 14px 28px rgba(0,0,0,.3);display:none;z-index:70}
+.nav .has-sub:hover>.sub-menu,.nav .has-sub:focus-within>.sub-menu{display:block}
+.nav .sub-menu a{display:flex;width:100%;padding:.55rem .9rem;font-size:1rem;border-radius:8px;white-space:nowrap}
+.nav .sub-menu a:hover{background:rgba(255,255,255,.08)}
+.nav .sub-menu a[aria-current="page"]::after{content:none}
+.nav .sub-menu a[aria-current="page"]{color:#bcd8ff;text-decoration:underline;text-underline-offset:4px}
+.nav .has-sub.in-section>a{box-shadow:inset 0 -4px 0 var(--blue)}
+@media (min-width:961px){
+  .nav .has-sub>a{padding-right:1.5rem}
+  .nav .has-sub>a::before{content:"";position:absolute;right:.55rem;top:50%;width:.45rem;height:.45rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-70%) rotate(45deg);opacity:.8}
+  .nav ul a[aria-current="page"]::after{content:"";position:absolute;left:.85rem;right:.85rem;bottom:.35rem;height:4px;border-radius:2px;background:var(--blue)}
+  .nav .has-sub>a[aria-current="page"]::after{right:1.5rem}
+}
+@media (max-width:960px){
+  .nav .sub-menu{display:block;position:static;min-width:0;background:transparent;border:0;box-shadow:none;padding:0 0 .2rem 1rem;border-left:2px solid rgba(255,255,255,.25);margin:.1rem 0 .2rem .4rem;border-radius:0}
+  .nav .sub-menu a{padding:.45rem .4rem;white-space:normal}
+  .nav .has-sub.in-section>a{box-shadow:none}
+}
+
+/* ---------- Round 3: class cards ---------- */
+.badge-kind{display:inline-flex;align-items:center;gap:.3rem;border-radius:8px;padding:.18rem .55rem;font-size:.82rem;font-weight:700;color:#fff;line-height:1.3;background:rgba(19,114,228,.92)}
+
+/* ---------- Round 3: class pages ---------- */
+.ta-credit{margin:.7rem 0 .1rem;text-align:right;font-size:.92rem;color:var(--muted)}
+.ta-credit a{color:var(--navy-3);font-weight:600;text-decoration:none;border-bottom:1px solid #9cc2f5}
+.ta-credit a:hover{border-color:var(--navy-3)}
+.action-row-2{grid-template-columns:repeat(2,1fr)}
+.detail-list{display:grid;gap:.55rem;margin:0;padding:0}
+.detail-list>div{display:grid;grid-template-columns:120px 1fr;gap:.8rem;align-items:baseline;padding-bottom:.5rem;border-bottom:1px solid #e3ecf7}
+.detail-list>div:last-child{border-bottom:0;padding-bottom:0}
+.detail-list dt{font-weight:700;color:var(--navy-3)}
+.detail-list dd{margin:0}
+.summary-card .categories{margin-top:1rem;padding-top:.9rem;border-top:1px solid #e3ecf7}
+.related-link a{display:grid;gap:.15rem;padding:.85rem 1rem;border:1px solid #d3e0f0;border-radius:12px;background:#fbfdff;text-decoration:none;color:var(--text)}
+.related-link a:hover{border-color:#9cc2f5;background:#f1f7ff}
+.related-kicker{font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-2)}
+.related-name{font-family:var(--display);font-weight:700;color:var(--ink);line-height:1.3}
+.related-meta{font-size:.92rem;color:var(--muted)}
+.redirect-panel{max-width:760px;margin-inline:auto;text-align:center}
+.redirect-wrap{padding-bottom:5rem}
+
+/* series */
+.series-kicker{margin:0 0 .45rem;font-weight:700;font-size:.95rem;letter-spacing:.04em;text-transform:uppercase;color:var(--navy-3)}
+.series-kicker a{color:var(--navy-3);text-decoration:none;border-bottom:2px solid #9cc2f5}
+.series-kicker a:hover{border-color:var(--navy-3)}
+.series-part{display:inline-block;margin-left:.4rem;font-weight:600;text-transform:none;letter-spacing:0;color:var(--muted)}
+.series-layout{grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"player side" "details side"}
+.series-player{grid-area:player}
+.series-side{grid-area:side}
+.series-details{grid-area:details}
+.series-details .summary-card{margin-top:1.3rem}
+.series-pager{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:.9rem}
+.pager-btn{display:flex;flex-direction:column;gap:.2rem;padding:.7rem .95rem;border:1px solid #c9dbf0;border-radius:12px;background:#fbfdff;text-decoration:none;color:var(--text);min-height:44px}
+a.pager-btn:hover{border-color:#9cc2f5;background:#f1f7ff}
+.pager-next{text-align:right;align-items:flex-end}
+.pager-kicker{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-2)}
+.pager-title{font-family:var(--display);font-weight:600;color:var(--ink);font-size:1rem;line-height:1.3}
+.pager-btn.is-disabled{opacity:.6;background:#f4f7fb}
+.pager-btn.is-disabled .pager-kicker{color:var(--muted)}
+.series-card{padding:0;overflow:hidden}
+.series-head{padding:1rem 1.1rem .9rem;background:linear-gradient(180deg,#06275c,#001640);color:#fff}
+.series-head h2{color:#fff;font-size:1.35rem;margin:.1rem 0 .25rem;line-height:1.2}
+.series-label{margin:0;font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#bcd8ff}
+.series-meta{margin:0;font-size:.92rem;color:#dbe8ff}
+.episode-list{max-height:560px;overflow-y:auto;overscroll-behavior:contain}
+.episode-list li+li{border-top:1px solid #e3ecf7}
+.episode-list a{display:grid;grid-template-columns:2.6rem 1fr auto;gap:.6rem;align-items:start;padding:.65rem .9rem;text-decoration:none;color:var(--text);font-size:.96rem;line-height:1.35}
+.episode-list a:hover{background:#f1f7ff}
+.ep-num{display:inline-grid;place-items:center;min-width:2.2rem;height:1.7rem;padding:0 .3rem;border-radius:6px;background:#e6f0fc;color:var(--navy-3);font-weight:700;font-size:.8rem}
+.ep-title{font-weight:600}
+.ep-dur{font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:.15rem}
+.episode-list li.is-active a{background:#e3f0ff;box-shadow:inset 4px 0 0 var(--blue)}
+.episode-list li.is-active .ep-num{background:var(--blue);color:#fff}
+.episode-list li.is-active .ep-title{color:var(--navy)}
+
+/* ---------- Round 3: partner page ---------- */
+.partner-prose .partner-lead{font-family:var(--display);font-style:italic;font-size:clamp(1.2rem,2vw,1.45rem);color:var(--navy-3);text-align:center}
+.partner-section{margin-top:3rem;padding-top:2.4rem;border-top:1px solid var(--line)}
+.partner-section h3{margin:1.6rem 0 .6rem;font-size:clamp(1.2rem,2vw,1.45rem)}
+.partner-list{list-style:none;margin:0 0 1rem;padding:0;display:grid;gap:.55rem}
+.partner-list li{position:relative;padding:.65rem 1rem .65rem 2.3rem;background:rgba(255,255,255,.6);border:1px solid #e6dcc4;border-radius:12px}
+.partner-list li::before{content:"";position:absolute;left:1rem;top:1.15rem;width:.55rem;height:.55rem;background:var(--gold);transform:rotate(45deg)}
+.partner-list strong{color:var(--ink)}
+.partner-ready{text-align:center}
+.partner-contact{margin:1.4rem auto 0;max-width:620px;padding:1.6rem 1.2rem;border-radius:18px;background:linear-gradient(180deg,#eaf3ff,#dbeaff);border:1px solid #c3d8f2;text-align:center}
+.partner-mail-btn .ico{width:1.25em;height:1.25em}
+.partner-email{margin:1rem 0 0;color:var(--muted)}
+.email-link-sm{font-size:1.1rem;font-family:var(--sans);font-weight:700}
+.partner-slogan{text-align:center;margin:2.6rem 0 0;padding-top:1.8rem;border-top:1px solid var(--line)}
+.partner-cta{margin-top:1.6rem;max-width:900px;margin-inline:auto;display:flex;align-items:center;gap:1.4rem;padding:1.4rem 1.8rem}
+.partner-cta-icon{width:76px;height:76px;flex:none;border-radius:18px}
+.partner-cta-text{flex:1}
+.partner-cta-text h2{font-size:clamp(1.4rem,2.4vw,1.9rem);margin:0 0 .2rem}
+.partner-cta-text p{margin:0;font-family:var(--display);font-style:italic;color:var(--navy-3)}
+.partner-cta .btn-pill{flex:none}
+
+@media (max-width:960px){
+  .series-layout{grid-template-columns:1fr;grid-template-areas:"player" "side" "details"}
+  .episode-list{max-height:420px}
+}
+@media (max-width:760px){
+  .partner-cta{flex-direction:column;text-align:center;gap:1rem}
+}
+@media (max-width:560px){
+  .series-pager{grid-template-columns:1fr}
+  .pager-next{text-align:left;align-items:flex-start}
+  .detail-list>div{grid-template-columns:90px 1fr}
+  .action-row-2{grid-template-columns:repeat(2,1fr)}
+  .partner-list li{padding-left:2rem}
+  .ta-credit{text-align:center}
+}
