@@ -534,3 +534,9 @@ a.pager-btn:hover{border-color:#9cc2f5;background:#f1f7ff}
   .dash-sort-label{font-size:.98rem}
   .dash-panel .dash-sort{min-width:0;width:auto;font-size:.95rem;padding:.45rem 1.8rem .45rem .7rem;background-position:right .5rem center;background-size:.95rem}
 }
+/* Home pillar cards: keep them inside the viewport on narrow phones (pre-existing ~4px overflow at 375px) */
+@media (max-width:389px){
+  .pillar-grid{grid-template-columns:minmax(0,1fr)}
+  .pillar-card{min-width:0;gap:.8rem;padding-left:.75rem;padding-right:.75rem}
+  .pillar-logo{width:80px}
+}
