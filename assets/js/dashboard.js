@@ -13,8 +13,6 @@
     level: document.getElementById('f-level'),
     source: document.getElementById('f-source'),
     search: document.getElementById('f-search'),
-    mic: document.getElementById('f-mic'),
-    micStatus: document.getElementById('mic-status'),
     sort: document.getElementById('f-sort'),
     reset: document.getElementById('f-reset'),
     count: document.getElementById('result-count'),
@@ -164,40 +162,6 @@
     render();
   }
 
-  function setupMic() {
-    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) {
-      els.mic.disabled = true;
-      els.mic.classList.add('is-unavailable');
-      els.mic.title = 'Voice search is not available in this browser. Please type your search.';
-      els.mic.setAttribute('aria-label', 'Voice search is not available in this browser');
-      return;
-    }
-    var rec = null;
-    els.mic.addEventListener('click', function () {
-      if (rec) { rec.stop(); return; }
-      rec = new SR();
-      rec.lang = document.documentElement.lang || 'en-US';
-      rec.interimResults = false;
-      rec.maxAlternatives = 1;
-      els.mic.classList.add('is-listening');
-      els.mic.setAttribute('aria-pressed', 'true');
-      els.micStatus.textContent = 'Listening\u2026';
-      rec.onresult = function (e) {
-        var text = e.results && e.results[0] && e.results[0][0] ? e.results[0][0].transcript : '';
-        if (text) { els.search.value = text; render(); }
-      };
-      rec.onerror = function () { els.micStatus.textContent = 'Voice search did not work. Please type your search.'; };
-      rec.onend = function () {
-        rec = null;
-        els.mic.classList.remove('is-listening');
-        els.mic.setAttribute('aria-pressed', 'false');
-        if (els.micStatus.textContent === 'Listening\u2026') els.micStatus.textContent = '';
-      };
-      try { rec.start(); } catch (err) { rec = null; els.micStatus.textContent = 'Voice search did not work. Please type your search.'; }
-    });
-  }
-
   fetch('assets/data/classes.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function (json) {
@@ -225,5 +189,4 @@
   els.search.addEventListener('input', render);
   els.sort.addEventListener('change', render);
   els.reset.addEventListener('click', function (e) { e.preventDefault(); reset(); });
-  setupMic();
 })();

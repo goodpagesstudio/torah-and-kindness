@@ -92,16 +92,16 @@
         </div>
 
         <div class="dash-search">
-          <button class="dash-mic" id="f-mic" type="button" aria-label="Search by voice" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+          <span class="dash-search-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
           <label class="sr-only" for="f-search">Search classes</label>
-          <input id="f-search" name="q" type="search" placeholder="Enter your search words here or use the mic..." autocomplete="off">
+          <input id="f-search" name="q" type="search" placeholder="Search classes, speakers, or topics..." autocomplete="off">
         </div>
-        <p class="dash-mic-status" id="mic-status" role="status" aria-live="polite"></p>
 
         <div class="dash-results-bar">
           <p class="dash-count" id="result-count" role="status" aria-live="polite">Loading classes&hellip;</p>
           <div class="dash-results-tools">
             <button class="dash-reset" id="f-reset" type="button">Reset Filters</button>
+            <span class="dash-sort-group">
             <label class="dash-sort-label" for="f-sort">Sort by:</label>
             <select id="f-sort" name="sort" class="dash-sort">
               <option value="newest" selected>Newest First</option>
@@ -110,6 +110,7 @@
               <option value="shortest">Shortest</option>
               <option value="longest">Longest</option>
             </select>
+            </span>
           </div>
         </div>
       </form>
