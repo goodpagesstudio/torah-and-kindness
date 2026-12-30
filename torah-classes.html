@@ -35,8 +35,18 @@
         <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="our-history.html">Our History</a></li>
-        <li><a href="torah-classes.html" aria-current="page">Torah Classes</a></li>
-        <li><a href="kindness.html">Kindness</a></li>
+        <li class="has-sub in-section">
+          <a href="torah-classes.html" aria-current="page">Torah Classes</a>
+          <ul class="sub-menu" aria-label="Torah Classes">
+            <li><a href="speakers.html">Speakers</a></li>
+          </ul>
+        </li>
+        <li class="has-sub">
+          <a href="kindness.html">Kindness</a>
+          <ul class="sub-menu" aria-label="Kindness">
+            <li><a href="campaigns.html">Campaigns</a></li>
+          </ul>
+        </li>
         <li class="has-sub">
           <a href="get-involved.html">Get Involved</a>
           <ul class="sub-menu" aria-label="Get Involved">
@@ -59,6 +69,7 @@
           <span class="dash-title-line" aria-hidden="true"></span>
         </div>
         <p class="band-text dash-sub">Explore our collection of Torah learning</p>
+        <div class="dash-speakers-bar"><a class="dash-speakers-link" href="speakers.html">Browse by Speaker &rsaquo;</a></div>
       </div>
     </section>
 
@@ -70,8 +81,19 @@
             <select id="f-speaker" name="speaker"><option value="">All Speakers</option></select>
           </div>
           <div class="dash-field">
-            <label class="sr-only" for="f-category">Category</label>
-            <select id="f-category" name="category"><option value="">All Categories</option></select>
+            <div class="ms-wrap" id="f-topics-wrap">
+              <button type="button" class="ms-btn" id="f-topics-btn" aria-expanded="false" aria-controls="f-topics-panel" aria-haspopup="true">
+                <span id="f-topics-label">Topics</span>
+                <span class="ms-chev" aria-hidden="true"></span>
+              </button>
+              <div class="ms-panel" id="f-topics-panel" role="group" aria-label="Filter by topics" hidden>
+                <div class="ms-head">
+                  <span>Select topics</span>
+                  <button type="button" class="ms-clear" id="f-topics-clear" hidden>Clear</button>
+                </div>
+                <div class="ms-list" id="f-topics-list"></div>
+              </div>
+            </div>
           </div>
           <div class="dash-field">
             <label class="sr-only" for="f-subcategory">Subcategory</label>
@@ -86,8 +108,8 @@
             <select id="f-level" name="level"><option value="">All Levels</option></select>
           </div>
           <div class="dash-field">
-            <label class="sr-only" for="f-source">Source</label>
-            <select id="f-source" name="source"><option value="">All Sources</option></select>
+            <label class="sr-only" for="f-source">Organization</label>
+            <select id="f-source" name="source"><option value="">All Organizations</option></select>
           </div>
         </div>
 
@@ -135,17 +157,39 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="our-history.html">Our History</a></li>
         <li><a href="torah-classes.html">Torah Classes</a></li>
+        <li><a href="speakers.html">Speakers</a></li>
         <li><a href="kindness.html">Kindness</a></li>
+        <li><a href="campaigns.html">Campaigns</a></li>
         <li><a href="get-involved.html">Get Involved</a></li>
         </ul>
       </nav>
-      <div class="notices">
-        <p class="notice emet">📢 We pride ourselves on being 100% EMET (truthful): For our visitors knowledge, if it is already not obvious, images on this site are not actual photos they are either generated or modified.😀</p>
-        <p class="notice filter">THE GEDOLEI YISROEL HAVE WARNED US ABOUT THE DANGERS OF THE INTERNET. All those who use it <span class="nowrap">should <span class="only">only</span> do so</span> with an approved filter in place.</p>
-      </div>
       <p class="credit">Site by <a href="https://goodpagesstudio.github.io/">Good Pages Studio</a></p>
     </div>
   </footer>
+  <div id="tak-notice">
+    <div class="tak-panel" id="tak-panel" hidden>
+      <div class="tak-box" role="dialog" aria-label="Important information">
+        <button type="button" class="tak-x" aria-label="Close">&#10005;</button>
+        <div class="tak-title">IMPORTANT! PLEASE READ</div>
+        <ol>
+          <li>We strongly recommend that all visitors sign up on our site to receive updates.</li>
+          <li><b>THE GEDOLEI YISROEL HAVE WARNED US ABOUT THE DANGERS OF THE INTERNET.</b> All those who use it <span class="nowrap">should <span class="only">only</span> do so</span> with an approved filter in place.</li>
+          <li>Anything on this site may change at any time, without notice.</li>
+          <li>This site is intended for Torah learning.</li>
+          <li>Nothing on this site is medical, legal or financial advice.</li>
+          <li>We strongly urge everyone to check the sources.</li>
+          <li>📢 We pride ourselves on being 100% EMET (truthful): For our visitors knowledge, if it is already not obvious, images on this site are not actual photos they are either generated or modified.😀</li>
+          <li><b>For practical halacha, always consult your local Torah-observant Rabbi.</b></li>
+        </ol>
+        <button type="button" class="tak-accept">ACCEPT AND CONTINUE</button>
+        <div class="tak-terms">Accepting means you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</div>
+      </div>
+    </div>
+    <button type="button" class="tak-mic" aria-label="Important information" aria-expanded="false" aria-controls="tak-panel">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 3v18l-6-4.5H5c-1.1 0-2-.9-2-2v-5c0-1.1.9-2 2-2h7L18 3zm-11 13.5l1.5 4.5h2.5l-1.5-4.5H7zm13-6.5v4c1.1 0 2-.9 2-2s-.9-2-2-2z"/></svg>
+    </button>
+    <span class="tak-flag" aria-hidden="true">!</span>
+  </div>
   <script src="site.js" defer></script>
   <script src="assets/js/dashboard.js" defer></script>
 </body>
