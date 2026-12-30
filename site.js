@@ -127,7 +127,14 @@
       if (e.pointerType === 'mouse' && !pinnedOpen) setOpen(false, false);
     });
 
-    mic.addEventListener('click', function () {
+    mic.addEventListener('click', function (e) {
+      var isMouseHover = e.detail > 0 && window.matchMedia('(hover: hover)').matches;
+      if (isMouseHover && !pinnedOpen) {
+        pinnedOpen = true;
+        setOpen(true, false);
+        if (closeBtn) closeBtn.focus();
+        return;
+      }
       var willOpen = panel.hidden;
       pinnedOpen = willOpen;
       setOpen(willOpen, false);
