@@ -780,3 +780,7 @@ a.pager-btn:hover{border-color:#9cc2f5;background:#f1f7ff}
 .dcard-title:hover{color:var(--blue-2);text-decoration:underline}
 .dcard-speaker-link{color:var(--navy-3);text-decoration:none;font-weight:600}
 .dcard-speaker-link:hover{color:var(--blue);text-decoration:underline}
+
+/* Round 5 polish: ensure [hidden] hides grid containers, avoid double nav underline */
+.camp-list[hidden],.camp-card[hidden],.camp-detail[hidden]{display:none!important}
+@media (min-width:961px){.nav .has-sub.in-section>a[aria-current="page"]{box-shadow:none}}
