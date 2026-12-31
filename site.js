@@ -63,9 +63,35 @@
   if (copy) copy.addEventListener('click', copyUrl);
 
   /* =========================================================================
-     3. Attention Badge (every page)
+     3. Attention Badge (every page, calm & fully dismissible; footer link reopens)
      ========================================================================= */
   (function initAttentionBadge() {
+    var KEY = 'tak_notice_dismissed';
+
+    function isDismissed() {
+      try {
+        if (window.localStorage) {
+          if (localStorage.getItem(KEY) === '1' || localStorage.getItem('tak_notice_accepted') === '1') return true;
+        }
+      } catch (_) {}
+      try {
+        if (document.cookie && document.cookie.indexOf(KEY + '=1') !== -1) return true;
+      } catch (_) {}
+      return false;
+    }
+
+    function markDismissed() {
+      try {
+        if (window.localStorage) {
+          localStorage.setItem(KEY, '1');
+          localStorage.setItem('tak_notice_accepted', '1');
+        }
+      } catch (_) {}
+      try {
+        document.cookie = KEY + '=1; path=/; max-age=31536000; SameSite=Lax';
+      } catch (_) {}
+    }
+
     var box = document.getElementById('tak-notice');
     if (!box) {
       box = document.createElement('div');
@@ -91,10 +117,9 @@
               '<a href="' + ROOT + 'privacy.html">Privacy Policy</a>.</div>' +
           '</div>' +
         '</div>' +
-        '<button type="button" class="tak-mic" aria-label="Important information" aria-expanded="false" aria-controls="tak-panel">' +
+        '<button type="button" class="tak-mic" aria-label="Important notices" aria-expanded="false" aria-controls="tak-panel">' +
           '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 3v18l-6-4.5H5c-1.1 0-2-.9-2-2v-5c0-1.1.9-2 2-2h7L18 3zm-11 13.5l1.5 4.5h2.5l-1.5-4.5H7zm13-6.5v4c1.1 0 2-.9 2-2s-.9-2-2-2z"/></svg>' +
-        '</button>' +
-        '<span class="tak-flag" aria-hidden="true">!</span>';
+        '</button>';
       document.body.appendChild(box);
     }
 
@@ -104,61 +129,57 @@
     var acceptBtn = box.querySelector('.tak-accept');
     if (!panel || !mic) return;
 
-    try {
-      if (window.localStorage && localStorage.getItem('tak_notice_accepted') === '1') {
-        box.classList.add('is-accepted');
-      }
-    } catch (_) {}
+    if (isDismissed()) {
+      box.classList.add('is-dismissed');
+    }
 
-    var pinnedOpen = false;
+    var lastTrigger = null;
+
     function setOpen(open, returnFocus) {
       panel.hidden = !open;
       mic.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (!open) {
-        pinnedOpen = false;
-        if (returnFocus) mic.focus();
+      if (open && closeBtn) {
+        closeBtn.focus();
+      } else if (!open && returnFocus) {
+        var target = (!box.classList.contains('is-dismissed') ? mic : lastTrigger);
+        if (target && typeof target.focus === 'function') target.focus();
       }
     }
 
-    box.addEventListener('pointerenter', function (e) {
-      if (e.pointerType === 'mouse') setOpen(true, false);
-    });
-    box.addEventListener('pointerleave', function (e) {
-      if (e.pointerType === 'mouse' && !pinnedOpen) setOpen(false, false);
-    });
+    function dismissAndClose() {
+      markDismissed();
+      box.classList.add('is-dismissed');
+      setOpen(false, true);
+    }
 
-    mic.addEventListener('click', function (e) {
-      var isMouseHover = e.detail > 0 && window.matchMedia('(hover: hover)').matches;
-      if (isMouseHover && !pinnedOpen) {
-        pinnedOpen = true;
-        setOpen(true, false);
-        if (closeBtn) closeBtn.focus();
-        return;
-      }
-      var willOpen = panel.hidden;
-      pinnedOpen = willOpen;
-      setOpen(willOpen, false);
-      if (willOpen && closeBtn) closeBtn.focus();
+    mic.addEventListener('click', function () {
+      lastTrigger = mic;
+      setOpen(panel.hidden, false);
     });
 
     if (closeBtn) {
-      closeBtn.addEventListener('click', function () { setOpen(false, true); });
+      closeBtn.addEventListener('click', dismissAndClose);
     }
     if (acceptBtn) {
-      acceptBtn.addEventListener('click', function () {
-        try {
-          if (window.localStorage) localStorage.setItem('tak_notice_accepted', '1');
-        } catch (_) {}
-        box.classList.add('is-accepted');
-        setOpen(false, true);
-      });
+      acceptBtn.addEventListener('click', dismissAndClose);
     }
 
+    document.querySelectorAll('[data-open-notices]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        lastTrigger = el;
+        setOpen(true, false);
+      });
+    });
+
     document.addEventListener('pointerdown', function (e) {
-      if (!panel.hidden && !box.contains(e.target)) setOpen(false, false);
+      if (!panel.hidden && !box.contains(e.target) && !(e.target.closest && e.target.closest('[data-open-notices]'))) {
+        setOpen(false, false);
+      }
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !panel.hidden) setOpen(false, true);
+      if (e.key === 'Escape' && !panel.hidden) {
+        setOpen(false, true);
+      }
     });
   })();
 

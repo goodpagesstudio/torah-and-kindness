@@ -114,17 +114,26 @@
     if (!data) return;
     var subMap = data.taxonomy.subcategories || {};
     var subs = [];
-    selectedTopics.forEach(function (cat) {
-      if (subMap[cat] && subMap[cat].length) {
-        subs = subs.concat(subMap[cat]);
-      }
-    });
+    if (selectedTopics.length === 0) {
+      Object.keys(subMap).forEach(function (k) {
+        if (subMap[k] && subMap[k].length) subs = subs.concat(subMap[k]);
+      });
+    } else {
+      selectedTopics.forEach(function (cat) {
+        if (subMap[cat] && subMap[cat].length) {
+          subs = subs.concat(subMap[cat]);
+        }
+      });
+    }
     subs = uniqueSorted(subs);
     if (subs.length) {
       els.subcategory.disabled = false;
       fill(els.subcategory, subs, 'All Subcategories');
+      if (els.subcategory.value && subs.indexOf(els.subcategory.value) === -1) {
+        els.subcategory.value = '';
+      }
     } else {
-      fill(els.subcategory, [], 'All Subcategories');
+      fill(els.subcategory, [], 'No Subcategories');
       els.subcategory.value = '';
       els.subcategory.disabled = true;
     }
