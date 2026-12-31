@@ -68,27 +68,28 @@
   (function initAttentionBadge() {
     var KEY = 'tak_notice_dismissed';
 
+    // Clean up any legacy persistent dismissal from localStorage or cookie
+    try {
+      if (window.localStorage) {
+        localStorage.removeItem(KEY);
+        localStorage.removeItem('tak_notice_accepted');
+      }
+    } catch (_) {}
+    try {
+      document.cookie = KEY + '=; path=/; max-age=0; SameSite=Lax';
+    } catch (_) {}
+
     function isDismissed() {
       try {
-        if (window.localStorage) {
-          if (localStorage.getItem(KEY) === '1' || localStorage.getItem('tak_notice_accepted') === '1') return true;
-        }
-      } catch (_) {}
-      try {
-        if (document.cookie && document.cookie.indexOf(KEY + '=1') !== -1) return true;
-      } catch (_) {}
-      return false;
+        return !!(window.sessionStorage && sessionStorage.getItem(KEY) === '1');
+      } catch (_) {
+        return false;
+      }
     }
 
     function markDismissed() {
       try {
-        if (window.localStorage) {
-          localStorage.setItem(KEY, '1');
-          localStorage.setItem('tak_notice_accepted', '1');
-        }
-      } catch (_) {}
-      try {
-        document.cookie = KEY + '=1; path=/; max-age=31536000; SameSite=Lax';
+        if (window.sessionStorage) sessionStorage.setItem(KEY, '1');
       } catch (_) {}
     }
 

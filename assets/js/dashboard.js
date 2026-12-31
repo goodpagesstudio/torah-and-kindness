@@ -19,6 +19,7 @@
     topicsPanel: document.getElementById('f-topics-panel'),
     topicsList: document.getElementById('f-topics-list'),
     topicsClear: document.getElementById('f-topics-clear'),
+    subcategoryField: document.getElementById('f-subcategory-field'),
     subcategory: document.getElementById('f-subcategory'),
     language: document.getElementById('f-language'),
     level: document.getElementById('f-level'),
@@ -112,20 +113,23 @@
 
   function updateSubcategories() {
     if (!data) return;
-    var subMap = data.taxonomy.subcategories || {};
-    var subs = [];
-    if (selectedTopics.length === 0) {
-      Object.keys(subMap).forEach(function (k) {
-        if (subMap[k] && subMap[k].length) subs = subs.concat(subMap[k]);
-      });
-    } else {
-      selectedTopics.forEach(function (cat) {
-        if (subMap[cat] && subMap[cat].length) {
-          subs = subs.concat(subMap[cat]);
-        }
-      });
+    var anyClassHasSub = data.classes.some(function (c) {
+      return !!(c.subcategory && String(c.subcategory).trim());
+    });
+    if (!anyClassHasSub) {
+      if (els.subcategoryField) els.subcategoryField.hidden = true;
+      fill(els.subcategory, [], 'All Subcategories');
+      els.subcategory.value = '';
+      els.subcategory.disabled = true;
+      return;
     }
-    subs = uniqueSorted(subs);
+    if (els.subcategoryField) els.subcategoryField.hidden = false;
+    var matchingClasses = selectedTopics.length === 0
+      ? data.classes
+      : data.classes.filter(function (c) { return selectedTopics.indexOf(c.category) !== -1; });
+    var subs = uniqueSorted(matchingClasses.map(function (c) {
+      return c.subcategory ? String(c.subcategory).trim() : '';
+    }));
     if (subs.length) {
       els.subcategory.disabled = false;
       fill(els.subcategory, subs, 'All Subcategories');
